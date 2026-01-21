@@ -1,43 +1,41 @@
 import { create } from 'zustand'
 
 const useStore = create((set, get) => ({
-  // 物理状态 (来自后端)
-  physicsState: {
-    time: 0,
-    windSpeed: 50,
-    solarActivity: 1.0,
-    isFlaring: false,
-  },
+  // --- 状态数据 (State) ---
+  simulationTime: 0,
+  solarActivity: 1.0,  // 太阳当前的"活跃度"
+  isConnected: false,
+
+  // --- 动作 (Actions) ---
   
-  // 连接状态
-  connected: false,
-
-  // 初始化 WebSocket
+  // 启动 WebSocket 连接
   connect: () => {
-    const ws = new WebSocket('ws://127.0.0.1:9000/ws')
+    if (get().isConnected) return;
 
-    ws.onopen = () => {
-      console.log('Connected to Helios Engine')
-      set({ connected: true })
-    }
+    const socket = new WebSocket('ws://localhost:8000/ws/simulation');
 
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data)
-      // 更新 Store 中的非响应式引用 (为了性能，也可以选择更新 state)
-      // 这里我们直接更新状态以便 UI 也能看到，
-      // 但对于粒子系统，我们会直接读取这个值而不依赖 useEffect
+    socket.onopen = () => {
+      console.log('🔗 已连接到 Helios 物理引擎');
+      set({ isConnected: true });
+    };
+
+    socket.onmessage = (event) => {
+      // 解析后端发来的 JSON
+      const data = JSON.parse(event.data);
+      
+      // 更新 Store，这会触发订阅组件的重新渲染
+      // 注意：高频更新时，尽量只更新必要的数据
       set({ 
-        physicsState: {
-            time: data.time,
-            windSpeed: data.global_wind_speed,
-            solarActivity: data.solar_activity,
-            isFlaring: data.is_flaring
-        }
-      })
-    }
+        simulationTime: data.time,
+        solarActivity: data.solar_activity
+      });
+    };
 
-    ws.onclose = () => set({ connected: false })
+    socket.onclose = () => {
+      console.log('❌ 连接断开');
+      set({ isConnected: false });
+    };
   }
 }))
 
-export default useStore
+export default useStore;

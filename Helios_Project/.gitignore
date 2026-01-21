@@ -1,4 +1,6 @@
+# ==========================================
 # Python
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -22,44 +24,72 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+*.pyc
+*.pyo
 
-# Node
+# ==========================================
+# Node / Frontend
+# ==========================================
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.DS_Store
 
-# Editor
+# ==========================================
+# 构建输出
+# ==========================================
+frontend/dist/
+frontend/.vite/
+frontend/build/
+*.log
+
+# ==========================================
+# 环境变量
+# ==========================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+
+# ==========================================
+# IDE 和编辑器
+# ==========================================
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+.code-workspace
+
+# ==========================================
+# 操作系统
+# ==========================================
 .DS_Store
+Thumbs.db
+desktop.ini
 
-# IDE
-*.code-workspace
-.vscode/
-
-# Logs
-*.log
-logs/
-
-# Environment
-.env
-.env.local
-.env.*.local
-
-# Temporary files
+# ==========================================
+# 临时文件和缓存
+# ==========================================
 *.tmp
 *.temp
 .cache/
+*.cache
 
-# Build output
-frontend/dist/
-frontend/.vite/
-
-# OS
-Thumbs.db
-.DS_Store
+# ==========================================
+# 其他
+# ==========================================
+*.pid
+*.seed
+*.pid.lock
+coverage/
+.nyc_output/
+*.tgz

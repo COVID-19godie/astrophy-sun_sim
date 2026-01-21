@@ -1,9 +1,9 @@
-/* 确保这三个必须是 100% */
+/* 必须强制撑开高度，否则 React 容器高度为 0 */
 html, body, #root {
   width: 100%;
   height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden; /* 防止滚动条 */
-  background-color: #000; /* 设为黑色背景，看看是不是白屏 */
+  overflow: hidden;
+  background-color: #000000;
 }
